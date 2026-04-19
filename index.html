@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fase 5 — Advanced & Portfolio Building</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,600;0,700;1,300&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f8ff;
+    --white: #ffffff;
+    --blue-50: #eff6ff;
+    --blue-100: #dbeafe;
+    --blue-200: #bfdbfe;
+    --blue-400: #60a5fa;
+    --blue-500: #3b82f6;
+    --blue-600: #2563eb;
+    --blue-700: #1d4ed8;
+    --navy: #0f172a;
+    --slate: #334155;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --border2: #cbd5e1;
+    --green: #10b981;
+    --green-bg: #ecfdf5;
+    --amber: #f59e0b;
+    --amber-bg: #fffbeb;
+    --red: #ef4444;
+    --red-bg: #fef2f2;
+    --gold: #d97706;
+    --gold-bg: #fef3c7;
+    --gold-border: #fde68a;
+    --sans: 'DM Sans', sans-serif;
+    --serif: 'Fraunces', serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: radial-gradient(circle, #93c5fd 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.18;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    background: linear-gradient(135deg, #0c1445 0%, #1d4ed8 50%, #0ea5e9 100%);
+    padding: 72px 24px 80px;
+    text-align: center;
+    overflow: hidden; z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 300px;
+    background: radial-gradient(ellipse, rgba(251,191,36,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 60px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: var(--mono); font-size: 11px;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 14px; border-radius: 20px; margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700; color: #fff;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+
+  .hero h1 em { font-style: italic; font-weight: 300; color: #fde68a; }
+
+  .hero-desc {
+    font-size: 15px; color: rgba(255,255,255,0.8);
+    max-width: 540px; margin: 0 auto 32px; font-weight: 300;
+  }
+
+  .hero-pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+  .pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff; font-size: 12px;
+    font-family: var(--mono); padding: 5px 14px; border-radius: 20px;
+  }
+
+  .pill-gold {
+    background: rgba(251,191,36,0.2);
+    border: 1px solid rgba(251,191,36,0.4);
+    color: #fde68a;
+  }
+
+  /* NAV */
+  .toc-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto; white-space: nowrap; padding: 0 16px;
+  }
+
+  .toc-inner { display: flex; max-width: 860px; margin: 0 auto; }
+
+  .toc-btn {
+    background: none; border: none;
+    font-family: var(--mono); font-size: 11px;
+    color: var(--muted); padding: 13px 14px;
+    cursor: pointer; border-bottom: 2px solid transparent;
+    transition: all 0.2s; white-space: nowrap;
+  }
+
+  .toc-btn:hover, .toc-btn.active { color: var(--blue-600); border-bottom-color: var(--blue-500); }
+
+  /* LAYOUT */
+  .page {
+    max-width: 860px; margin: 0 auto;
+    padding: 0 20px 100px;
+    position: relative; z-index: 1;
+  }
+
+  .chapter { margin-top: 64px; }
+  .chapter-label { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+
+  .chapter-num {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--blue-500); background: var(--blue-50);
+    border: 1px solid var(--blue-200);
+    padding: 3px 10px; border-radius: 20px; letter-spacing: 1px;
+  }
+
+  .chapter-line { flex: 1; height: 1px; background: var(--border); }
+
+  .chapter h2 {
+    font-family: var(--serif);
+    font-size: clamp(22px, 4vw, 32px);
+    font-weight: 700; color: var(--navy);
+    line-height: 1.2; margin-bottom: 6px;
+  }
+
+  .chapter-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; font-weight: 300; }
+
+  /* PROSE */
+  .prose { font-size: 15px; color: var(--slate); line-height: 1.8; }
+  .prose p { margin-bottom: 18px; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--navy); font-weight: 600; }
+  .prose em { color: var(--blue-600); font-style: normal; font-weight: 500; }
+
+  .section-title {
+    font-family: var(--serif); font-size: 20px; font-weight: 600;
+    color: var(--navy); margin: 36px 0 14px;
+    padding-bottom: 8px; border-bottom: 2px solid var(--blue-100);
+  }
+
+  /* BOXES */
+  .box { border-radius: 10px; padding: 18px 20px; margin: 20px 0; font-size: 14px; line-height: 1.7; }
+  .box-label { font-family: var(--mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; margin-bottom: 8px; display: block; }
+
+  .box-analogy { background: var(--blue-50); border: 1px solid var(--blue-200); border-left: 4px solid var(--blue-500); }
+  .box-analogy .box-label { color: var(--blue-600); }
+
+  .box-example { background: var(--green-bg); border: 1px solid #bbf7d0; border-left: 4px solid var(--green); }
+  .box-example .box-label { color: var(--green); }
+
+  .box-warning { background: var(--red-bg); border: 1px solid #fecaca; border-left: 4px solid var(--red); }
+  .box-warning .box-label { color: var(--red); }
+
+  .box-tip { background: var(--amber-bg); border: 1px solid #fde68a; border-left: 4px solid var(--amber); }
+  .box-tip .box-label { color: #92400e; }
+
+  .box-gold { background: var(--gold-bg); border: 1px solid var(--gold-border); border-left: 4px solid var(--gold); }
+  .box-gold .box-label { color: var(--gold); }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #0f172a; border-radius: 10px;
+    overflow: hidden; margin: 20px 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  }
+
+  .code-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .code-label-dark { font-family: var(--mono); font-size: 10px; color: #60a5fa; letter-spacing: 2px; text-transform: uppercase; }
+  .code-tag { font-family: var(--mono); font-size: 10px; color: #4ade80; background: rgba(74,222,128,0.1); border: 1px solid rgba(74,222,128,0.2); padding: 2px 8px; border-radius: 10px; }
+
+  .code-body {
+    padding: 16px 18px; font-family: var(--mono); font-size: 13px;
+    color: #e2e8f0; line-height: 1.8;
+    white-space: pre; overflow-x: auto;
+  }
+
+  .kw { color: #7dd3fc; }
+  .fn { color: #c084fc; }
+  .st { color: #86efac; }
+  .cm { color: #475569; }
+  .nm { color: #fbbf24; }
+  .ph { color: #f59e0b; font-style: italic; }
+
+  /* FW TABLE */
+  .fw-table {
+    width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px;
+    background: var(--white); border-radius: 8px;
+    overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  }
+  .fw-table th { background: var(--blue-600); color: #fff; padding: 10px 14px; text-align: left; font-weight: 500; font-size: 12px; }
+  .fw-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--slate); vertical-align: top; }
+  .fw-table tr:last-child td { border-bottom: none; }
+  .fw-table tr:nth-child(even) td { background: var(--blue-50); }
+  .fw-table td:first-child { font-family: var(--mono); font-size: 12px; color: var(--blue-600); font-weight: 500; width: 26%; }
+
+  /* STEP LIST */
+  .step-list { list-style: none; margin: 16px 0; }
+  .step-list li { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--slate); }
+  .step-list li:last-child { border-bottom: none; }
+  .step-num { width: 26px; height: 26px; background: var(--blue-600); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+
+  /* TERM GRID */
+  .term-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0; }
+  @media (max-width: 560px) { .term-grid { grid-template-columns: 1fr; } }
+  .term-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; transition: border-color 0.2s; }
+  .term-card:hover { border-color: var(--blue-400); }
+  .term-name { font-family: var(--mono); font-size: 12px; color: var(--blue-600); font-weight: 500; margin-bottom: 5px; }
+  .term-def { font-size: 13px; color: var(--slate); line-height: 1.5; }
+
+  /* COMPARE */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  @media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+  .compare-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 16px; }
+  .compare-card h4 { font-family: var(--mono); font-size: 12px; font-weight: 500; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 2px solid var(--blue-100); color: var(--blue-700); }
+  .compare-card ul { list-style: none; }
+  .compare-card ul li { font-size: 13px; color: var(--slate); padding: 4px 0; display: flex; gap: 8px; }
+  .compare-card ul li::before { content: '→'; color: var(--blue-400); flex-shrink: 0; font-size: 12px; margin-top: 2px; }
+
+  /* PORTFOLIO CHECKLIST */
+  .checklist {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  .checklist-header {
+    background: var(--blue-600);
+    padding: 12px 18px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--mono);
+    letter-spacing: 0.5px;
+  }
+
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--slate);
+  }
+
+  .checklist-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px; height: 20px;
+    border: 2px solid var(--border2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .checklist-item.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+    font-size: 11px;
+  }
+
+  .checklist-item .item-title { font-weight: 500; color: var(--navy); margin-bottom: 2px; }
+  .checklist-item .item-desc { font-size: 12px; color: var(--muted); }
+
+  /* TIMELINE */
+  .timeline {
+    margin: 20px 0;
+    position: relative;
+    padding-left: 28px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: var(--border2);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 24px;
+  }
+
+  .tl-item:last-child { margin-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -24px; top: 4px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--blue-500);
+    border: 3px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--blue-200);
+  }
+
+  .tl-week {
+    font-family: var(--mono); font-size: 11px;
+    color: var(--blue-600); margin-bottom: 4px;
+    letter-spacing: 1px;
+  }
+
+  .tl-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 4px; }
+  .tl-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* SKILL IMMUNE */
+  .immune-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+  @media (max-width: 560px) { .immune-grid { grid-template-columns: 1fr; } }
+
+  .immune-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    border-top: 3px solid var(--green);
+  }
+
+  .immune-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
+  .immune-desc { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* JOB PLATFORM */
+  .platform-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+  @media (max-width: 560px) { .platform-grid { grid-template-columns: 1fr 1fr; } }
+
+  .platform-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .platform-card:hover { border-color: var(--blue-400); }
+  .platform-name { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--blue-600); margin-bottom: 4px; }
+  .platform-desc { font-size: 11px; color: var(--muted); }
+
+  /* FINAL MILESTONE */
+  .milestone-final {
+    background: linear-gradient(135deg, #0c1445, #1d4ed8);
+    border-radius: 12px;
+    padding: 28px;
+    margin: 24px 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .milestone-final::before {
+    content: '★';
+    position: absolute;
+    right: 24px; top: 16px;
+    font-size: 80px;
+    color: rgba(251,191,36,0.1);
+    line-height: 1;
+  }
+
+  .milestone-final h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: #fde68a;
+    margin-bottom: 6px;
+  }
+
+  .milestone-final .subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    letter-spacing: 1px;
+  }
+
+  .milestone-final ul { list-style: none; }
+  .milestone-final ul li {
+    font-size: 14px; padding: 5px 0;
+    color: rgba(255,255,255,0.9);
+    display: flex; gap: 10px;
+  }
+  .milestone-final ul li::before { content: '✓'; color: #86efac; flex-shrink: 0; font-weight: 700; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--blue-200), transparent); margin: 48px 0; }
+
+  /* RECAP */
+  .recap {
+    background: linear-gradient(135deg, #0c1445, #1d4ed8, #0ea5e9);
+    border-radius: 12px; padding: 24px 28px; margin: 40px 0 0;
+  }
+  .recap h3 { font-family: var(--serif); font-size: 20px; font-weight: 600; margin-bottom: 14px; color: #fff; }
+  .recap ul { list-style: none; }
+  .recap ul li { font-size: 14px; padding: 5px 0; color: rgba(255,255,255,0.9); display: flex; gap: 10px; }
+  .recap ul li::before { content: '✓'; color: #fde68a; flex-shrink: 0; font-weight: 700; }
+
+  /* COMPLETE BANNER */
+  .complete-banner {
+    background: linear-gradient(135deg, #065f46, #059669, #10b981);
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    margin: 24px 0;
+  }
+
+  .complete-banner h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+
+  .complete-banner p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  footer { background: var(--white); border-top: 1px solid var(--border); padding: 32px 24px; text-align: center; position: relative; z-index: 1; }
+  footer p { font-size: 12px; color: var(--muted); }
+  footer strong { color: var(--blue-600); font-family: var(--mono); }
+
+  .fade-up { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    .hero { padding: 48px 16px 64px; }
+    .page { padding: 0 14px 80px; }
+    .chapter { margin-top: 48px; }
+    .prose { font-size: 14px; }
+    .section-title { font-size: 18px; }
+    .box { padding: 14px 16px; font-size: 13px; }
+    .code-body { font-size: 11px; padding: 12px 12px; }
+    .fw-table th, .fw-table td { padding: 8px 10px; font-size: 12px; }
+    .platform-grid { grid-template-columns: 1fr 1fr; }
+    .milestone-final { padding: 20px; }
+    .milestone-final::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">AI-Powered DeFi Analyst Course</div>
+  <h1>Fase 5 — <em>Advanced & Portfolio Building</em></h1>
+  <p class="hero-desc">Fase terakhir. Bangun personal AI analyst system, buat portfolio yang berbicara sendiri, dan posisikan diri sebagai Junior AI-Powered DeFi Analyst yang siap kerja.</p>
+  <div class="hero-pills">
+    <div class="pill">6 Topik</div>
+    <div class="pill">2–3 Bulan</div>
+    <div class="pill-gold">Fase Terakhir ★</div>
+  </div>
+</div>
+
+<nav class="toc-nav">
+  <div class="toc-inner">
+    <button class="toc-btn active" onclick="navTo('system')">AI Analyst System</button>
+    <button class="toc-btn" onclick="navTo('advanced')">Advanced Topics</button>
+    <button class="toc-btn" onclick="navTo('portfolio')">Portfolio</button>
+    <button class="toc-btn" onclick="navTo('brand')">Personal Brand</button>
+    <button class="toc-btn" onclick="navTo('job')">Job Hunt</button>
+    <button class="toc-btn" onclick="navTo('immune')">Skill Tahan AI</button>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- CHAPTER 1: PERSONAL AI ANALYST SYSTEM -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="system" class="chapter fade-up">
+    <div class="chapter-label">
+      <span class="chapter-num">01</span>
+      <div class="chapter-line"></div>
+    </div>
+    <h2>Personal AI DeFi Analyst System</h2>
+    <p class="chapter-sub">Gabungkan semua yang sudah dipelajari jadi satu sistem yang bekerja untuk kamu</p>
+
+    <div class="prose">
+      <p>Di fase-fase sebelumnya kamu sudah belajar banyak hal secara terpisah — workflow riset, SQL, Python, API, AI agents. Fase 5 dimulai dengan menggabungkan semuanya jadi satu sistem yang terhubung dan berjalan otomatis. Ini yang Chloe sebut <strong>Personal AI DeFi Analyst System</strong>.</p>
+      <p>Idenya sederhana: kamu input nama protokol, sistem yang kerjakan sisanya — pull data, analisis, draft report — dan kamu tinggal review dan publish. Ini bukan fully autonomous karena judgment kamu tetap dibutuhkan, tapi ini eliminasi 70% pekerjaan repetitif dari workflow riset.</p>
+    </div>
+
+    <div class="section-title">Arsitektur Sistem</div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-label-dark">Python — Personal Analyst System</span>
+        <span class="code-tag">Full Pipeline</span>
+      </div>
+      <div class="code-body"><span class="kw">import</span> requests
+<span class="kw">import</span> anthropic
+<span class="kw">from</span> datetime <span class="kw">import</span> datetime
+
+<span class="cm"># ════════════════════════════════════════
+# PERSONAL AI DEFI ANALYST SYSTEM
+# Input: nama protokol
+# Output: draft research report siap review
+# ════════════════════════════════════════</span>
+
+<span class="kw">class</span> <span class="fn">DeFiAnalystSystem</span>:
+
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, api_key):
+        self.client = anthropic.<span class="fn">Anthropic</span>(api_key=api_key)
+
+    <span class="kw">def</span> <span class="fn">fetch_protocol_data</span>(self, slug):
+        <span class="st">"""Pull semua data yang tersedia untuk protokol"""</span>
+        data = {}
+
+        <span class="cm"># TVL dan info dasar</span>
+        r = requests.<span class="fn">get</span>(f<span class="st">"https://api.llama.fi/protocol/{slug}"</span>)
+        protocol = r.<span class="fn">json</span>()
+        data[<span class="st">'name'</span>] = protocol.<span class="fn">get</span>(<span class="st">'name'</span>)
+        data[<span class="st">'category'</span>] = protocol.<span class="fn">get</span>(<span class="st">'category'</span>)
+        data[<span class="st">'chains'</span>] = protocol.<span class="fn">get</span>(<span class="st">'chains'</span>, [])
+        data[<span class="st">'description'</span>] = protocol.<span class="fn">get</span>(<span class="st">'description'</span>, <span class="st">''</span>)
+        data[<span class="st">'tvl_current'</span>] = protocol.<span class="fn">get</span>(<span class="st">'tvl'</span>, <span class="nm">0</span>)
+        data[<span class="st">'audit_links'</span>] = protocol.<span class="fn">get</span>(<span class="st">'audits'</span>, <span class="st">'Not found'</span>)
+
+        <span class="cm"># Fees dan Revenue</span>
+        r2 = requests.<span class="fn">get</span>(f<span class="st">"https://api.llama.fi/summary/fees/{slug}"</span>)
+        <span class="kw">if</span> r2.status_code == <span class="nm">200</span>:
+            fees = r2.<span class="fn">json</span>()
+            data[<span class="st">'fees_24h'</span>] = fees.<span class="fn">get</span>(<span class="st">'total24h'</span>, <span class="nm">0</span>)
+            data[<span class="st">'fees_7d'</span>] = fees.<span class="fn">get</span>(<span class="st">'total7d'</span>, <span class="nm">0</span>)
+            data[<span class="st">'revenue_24h'</span>] = fees.<span class="fn">get</span>(<span class="st">'revenue24h'</span>, <span class="nm">0</span>)
+
+        <span class="kw">return</span> data
+
+    <span class="kw">def</span> <span class="fn">generate_report_draft</span>(self, protocol_data, analyst_notes=<span class="st">""</span>):
+        <span class="st">"""Gunakan Claude untuk draft report dari data yang terkumpul"""</span>
+
+        prompt = f<span class="st">"""Kamu adalah senior DeFi analyst. Buat draft research report
+berdasarkan data berikut. Tulis dalam bahasa Indonesia yang profesional.
+
+DATA PROTOKOL:
+Nama: {protocol_data['name']}
+Kategori: {protocol_data['category']}
+Chain: {', '.join(protocol_data.get('chains', []))}
+Deskripsi: {protocol_data.get('description', 'N/A')}
+TVL Saat Ini: ${protocol_data.get('tvl_current', 0):,.0f}
+Fees 24h: ${protocol_data.get('fees_24h', 0):,.0f}
+Revenue 24h: ${protocol_data.get('revenue_24h', 0):,.0f}
+Status Audit: {protocol_data.get('audit_links', 'Perlu dicek manual')}
+
+CATATAN ANALYST:
+{analyst_notes if analyst_notes else 'Tidak ada catatan tambahan'}
+
+Buat draft dengan struktur:
+1. EXECUTIVE SUMMARY (3 paragraf)
+2. PROTOCOL OVERVIEW (mekanisme dan value proposition)
+3. TRACTION & FINANCIALS (interpretasi data di atas)
+4. RISK FACTORS (minimal 3, spesifik)
+5. OUTLOOK (apa yang perlu dimonitor ke depan)
+
+Tandai bagian yang perlu diverifikasi manual dengan [VERIFY] supaya
+analyst tahu mana yang perlu dicek ulang sebelum publish."""</span>
+
+        message = self.client.messages.<span class="fn">create</span>(
+            model=<span class="st">"claude-sonnet-4-20250514"</span>,
+            max_tokens=<span class="nm">2000</span>,
+            messages=[{<span class="st">"role"</span>: <span class="st">"user"</span>, <span class="st">"content"</span>: prompt}]
+        )
+        <span class="kw">return</span> message.content[<span class="nm">0</span>].text
+
+    <span class="kw">def</span> <span class="fn">run</span>(self, protocol_slug, analyst_notes=<span class="st">""</span>):
+        <span class="fn">print</span>(f<span class="st">"Menganalisis {protocol_slug}..."</span>)
+        data = self.<span class="fn">fetch_protocol_data</span>(protocol_slug)
+
+        <span class="fn">print</span>(<span class="st">"Membuat draft report..."</span>)
+        draft = self.<span class="fn">generate_report_draft</span>(data, analyst_notes)
+
+        <span class="cm"># Simpan draft ke file</span>
+        filename = f<span class="st">"draft_{protocol_slug}_{datetime.now().strftime('%Y%m%d')}.md"</span>
+        <span class="kw">with</span> <span class="fn">open</span>(filename, <span class="st">'w'</span>) <span class="kw">as</span> f:
+            f.<span class="fn">write</span>(f<span class="st">"# Research Report: {data['name']}\n\n"</span>)
+            f.<span class="fn">write</span>(draft)
+
+        <span class="fn">print</span>(f<span class="st">"Draft tersimpan: {filename}"</span>)
+        <span class="kw">return</span> draft
+
+
+<span class="cm"># CARA PAKAI:</span>
+system = <span class="fn">DeFiAnalystSystem</span>(api_key=<span class="st">"YOUR_API_KEY"</span>)
+
+draft = system.<span class="fn">run</span>(
+    protocol_slug=<span class="st">"aave"</span>,
+    analyst_notes=<span class="st">"""
+    - Perhatikan performa di Ethereum vs chain lain
+    - Cek apakah ada governance proposal baru minggu ini
+    - Compare revenue dengan Compound sebagai baseline
+    """</span>
+)</div>
+    </div>
+
+    <div class="box box-gold">
+      <span class="box-label">Ini Bukan Magic — Ini Leverage</span>
+      Sistem ini nggak menggantikan kamu sebagai analyst. Draft yang dihasilkan tetap butuh review, verifikasi angka, dan sentuhan opini pribadi kamu. Yang berubah adalah kamu bisa produksi 3x lebih banyak riset dengan waktu yang sama — karena bagian repetitif sudah diotomasi.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- CHAPTER 2: ADVANCED TOPICS            -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="advanced" class="chapter fade-up">
+    <div class="chapter-label">
+      <span class="chapter-num">02</span>
+      <div class="chapter-line"></div>
+    </div>
+    <h2>Advanced DeFi Topics</h2>
+    <p class="chapter-sub">Topik yang memisahkan analyst pemula dari yang benar-benar paham</p>
+
+    <div class="prose">
+      <p>Setelah kamu solid di foundation, ada beberapa topik advanced yang harus dikuasai untuk bisa riset di level yang lebih dalam. Ini bukan untuk dihapal sekaligus — tapi untuk dipelajari seiring kamu ketemu protokol yang butuh pemahaman ini.</p>
+    </div>
+
+    <div class="section-title">MEV — Nilai Tersembunyi di Blockchain</div>
+
+    <div class="prose">
+      <p><strong>MEV</strong> (Maximal Extractable Value) adalah nilai yang bisa diekstrak oleh validator/miner dari proses pemilihan dan pengurutan transaksi dalam sebuah blok. Ini salah satu topik paling kompleks di DeFi tapi sangat penting dipahami analyst karena MEV punya dampak nyata ke user experience dan protokol.</p>
+      <p>Contoh paling simpel adalah <em>sandwich attack</em>: bot MEV lihat transaksi swap besar yang pending, menempatkan transaksi beli sebelumnya dan transaksi jual sesudahnya, sehingga mereka profit dari price impact yang disebabkan transaksi besar itu. User yang jadi korban bayar lebih mahal dari yang seharusnya.</p>
+      <p>Sebagai analyst, yang perlu kamu pahami: berapa besar MEV yang diekstrak dari suatu protokol, apakah protokol sudah punya mitigasi (seperti Flashbots atau private mempool), dan bagaimana ini mempengaruhi user experience dan daya tarik protokol tersebut.</p>
+    </div>
+
+    <div class="section-title">Real World Assets (RWA) in DeFi</div>
+
+    <div class="prose">
+      <p>RWA adalah tokenisasi aset dunia nyata — obligasi pemerintah, real estate, invoice, kredit — dan membawanya ke blockchain. Di 2025–2026 ini jadi salah satu narasi terbesar karena institusi besar mulai masuk.</p>
+      <p>Yang penting dipahami analyst: RWA membawa risiko yang berbeda dari DeFi native. Ada <em>counterparty risk</em> (penerbit aset bisa default), <em>legal risk</em> (struktur hukum di balik tokenisasi), dan <em>oracle risk</em> yang lebih kompleks karena harga aset nyata nggak selalu liquid dan real-time. Protokol seperti Maple Finance, Centrifuge, dan Goldfinch adalah contoh yang sudah mature di space ini.</p>
+    </div>
+
+    <div class="section-title">Perp DEX dan Funding Rate</div>
+
+    <div class="prose">
+      <p>Perpetual DEX (seperti GMX, dYdX, Hyperliquid) adalah platform trading derivatives on-chain. Ini sektor yang tumbuh sangat cepat dan punya revenue model yang berbeda dari spot DEX.</p>
+      <p><em>Funding rate</em> adalah biaya yang dibayar posisi long ke short (atau sebaliknya) secara periodik, tergantung sentiment pasar. Funding rate positif artinya lebih banyak yang long dari yang short — long bayar short. Ini indikator sentiment yang berguna. Sebagai analyst perp DEX, kamu harus bisa baca open interest, funding rate, dan bagaimana protokol mengelola risiko liquidity provider-nya.</p>
+    </div>
+
+    <div class="section-title">Protocol-Owned Liquidity (POL)</div>
+
+    <div class="prose">
+      <p>Masalah klasik DeFi: likuiditas yang disediakan LP itu <em>mercenary</em> — begitu insentif habis, mereka pergi. Protocol-Owned Liquidity adalah solusinya: protokol membeli dan memiliki likuiditasnya sendiri, bukan menyewa dari LP.</p>
+      <p>Olympus DAO mempopulerkan konsep ini dengan bonding mechanism, walaupun dengan hasil yang mixed. Tapi konsep POL-nya sendiri valid dan banyak protokol adopt versi yang lebih conservative. Sebagai analyst, cek di laporan governance berapa persen likuiditas yang dimiliki protokol vs disewa — ini indikator sustainability yang sering diabaikan.</p>
+    </div>
+
+    <div class="box box-tip">
+      <span class="box-label">Cara Belajar Advanced Topics dengan Efisien</span>
+      Jangan baca semua sekaligus. Pilih protokol yang mau kamu riset, lalu pelajari topik advanced yang relevan untuk protokol itu. Mau riset Hyperliquid? Pelajari perp DEX mechanics dulu. Mau riset Maple Finance? Pelajari RWA. Learning by doing jauh lebih efektif dari baca semua teori dulu.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- CHAPTER 3: PORTFOLIO BUILDING         -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="portfolio" class="chapter fade-up">
+    <div class="chapter-label">
+      <span class="chapter-num">03</span>
+      <div class="chapter-line"></div>
+    </div>
+    <h2>Membangun Portfolio yang Kuat</h2>
+    <p class="chapter-sub">Portfolio bukan kumpulan tulisan — ini bukti kemampuan kamu</p>
+
+    <div class="prose">
+      <p>Di DeFi, portfolio kamu adalah identitas profesional kamu. Nggak ada yang akan percaya klaim "saya bisa analisis DeFi" kalau nggak ada buktinya yang bisa diakses publik. Portfolio yang bagus bukan yang paling banyak atau paling panjang — tapi yang paling konsisten dan paling menunjukkan depth of thinking kamu.</p>
+    </div>
+
+    <div class="section-title">8 Minggu Portfolio Sprint</div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">MINGGU 1–2</div>
+        <div class="tl-title">Protocol Deep Dive #1 & #2</div>
+        <div class="tl-desc">Pilih 2 protokol yang kamu sudah familiar. Tulis riset lengkap pakai framework 6 dimensi dari Fase 1. Publish di Mirror.xyz. Ini untuk bangun momentum dan kebiasaan publish.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">MINGGU 3–4</div>
+        <div class="tl-title">Sector Analysis + Dune Dashboard</div>
+        <div class="tl-desc">Pilih satu sektor (DEX, lending, atau LSD). Buat analisis perbandingan 3–4 protokol. Sertakan Dune dashboard yang kamu buat sendiri sebagai data source. Ini menunjukkan kemampuan data kamu.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">MINGGU 5–6</div>
+        <div class="tl-title">On-Chain Finding + Twitter Thread</div>
+        <div class="tl-desc">Cari sesuatu yang menarik dari data on-chain yang belum banyak dibahas orang. Wallet movement, unusual flow, atau metric yang anomali. Publish sebagai Twitter thread dengan chart dari Dune.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-week">MINGGU 7–8</div>
+        <div class="tl-title">Cornerstone Report — DeFAI atau Advanced Topic</div>
+        <div class="tl-desc">Tulis riset paling ambisius kamu — State of DeFAI, analisis mendalam satu sektor, atau comparative study yang belum ada. Ini yang akan jadi "anchor" portfolio kamu, yang pertama kamu link kalau ada yang tanya.</div>
+      </div>
+    </div>
+
+    <div class="section-title">Checklist Portfolio yang Siap Ditunjukkan</div>
+
+    <div class="checklist">
+      <div class="checklist-header">PORTFOLIO CHECKLIST — Junior AI DeFi Analyst</div>
+      <div class="checklist-item">
+        <div class="check-box"></div>
+        <div>
+          <div class="item-title">5+ Published Research Reports</div>
+          <div class="item-desc">Di Mirror.xyz atau Substack. Mix antara protocol deep-dive, sector analysis, dan on-chain findings.</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box"></div>
+        <div>
+          <div class="item-title">3+ Public Dune Dashboards</div>
+          <div class="item-desc">Dengan query yang kamu tulis sendiri, bukan hanya fork. Link dari bio Twitter kamu.</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box"></div>
+        <div>
+          <div class="item-title">GitHub dengan Python Scripts & Agent</div>
+          <div class="item-desc">Yield monitor agent, risk alert agent, atau data automation script. README yang jelas.</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box"></div>
+        <div>
+          <div class="item-title">Twitter/X Thread yang Viral atau Engaged</div>
+          <div class="item-desc">Minimal satu thread yang mendapat respons signifikan dari komunitas DeFi.</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box"></div>
+        <div>
+          <div class="item-title">DAO Contribution atau Bounty</div>
+          <div class="item-desc">Pernah berkontribusi research untuk DAO atau mengerjakan bounty berbayar — bukti orang mau bayar untuk kerja kamu.</div>
+        </div>
+      </div>
+      <div class="checklist-item">
+        <div class="check-box"></div>
+        <div>
+          <div class="item-title">Notion Portfolio Page</div>
+          <div class="item-desc">Satu halaman yang link ke semua pekerjaan kamu. Ini yang kamu share kalau ada yang minta "show me your work."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- CHAPTER 4: PERSONAL BRAND             -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="brand" class="chapter fade-up">
+    <div class="chapter-label">
+      <span class="chapter-num">04</span>
+      <div class="chapter-line"></div>
+    </div>
+    <h2>Personal Brand di DeFi</h2>
+    <p class="chapter-sub">Cara supaya orang tahu siapa kamu sebelum kamu apply kerja</p>
+
+    <div class="prose">
+      <p>Personal brand di DeFi bukan soal follower count. Ini soal <em>asosiasi</em> — kalau orang dengar nama kamu atau lihat handle kamu, mereka langsung tahu kamu adalah orang yang riset DeFi secara serius. Itu yang bikin recruiter datang ke kamu, bukan sebaliknya.</p>
+    </div>
+
+    <div class="section-title">Twitter/X — Platform Utama DeFi</div>
+
+    <div class="prose">
+      <p>Komunitas DeFi global masih sangat aktif di Twitter/X. Ini tempat alpha beredar, diskusi protokol terjadi, dan recruiter mencari talent. Kamu harus ada dan aktif di sini.</p>
+    </div>
+
+    <ul class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div>
+          <strong>Bio yang jelas</strong><br>
+          <span style="color:var(--muted);font-size:13px">Bukan "crypto enthusiast" — tapi "DeFi Analyst | On-chain data | AI-powered research | Link ke portofolio kamu." Orang harus tahu dalam 3 detik apa yang kamu lakukan.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div>
+          <strong>Publish konsisten — minimal 3x seminggu</strong><br>
+          <span style="color:var(--muted);font-size:13px">Mix konten: share riset kamu, komentar perkembangan protokol yang kamu ikuti, thread tentang konsep DeFi yang menarik. Jangan cuma retweet — beri opini atau tambahan context.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div>
+          <strong>Engage dengan komunitas yang tepat</strong><br>
+          <span style="color:var(--muted);font-size:13px">Reply ke tweet dari analyst yang kamu hormati dengan komentar substantif — bukan sekadar "great thread." Kalau kamu punya data atau sudut pandang yang berbeda, sampaikan dengan sopan. Ini cara paling cepat dapat visibility.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div>
+          <strong>Jangan tunggu sempurna</strong><br>
+          <span style="color:var(--muted);font-size:13px">Thread yang imperfect tapi published lebih bernilai dari analisis sempurna yang tidak pernah keluar. Publish, terima feedback, improve. Audit trail perbaikan kamu justru menunjukkan growth.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="section-title">Mirror.xyz — Platform Publish Riset</div>
+
+    <div class="prose">
+      <p>Mirror adalah platform publishing on-chain yang disukai komunitas DeFi. Tulisan kamu ada secara permanent di blockchain, bisa di-collect sebagai NFT, dan langsung terasa "native DeFi" — bukan blog WordPress biasa. Ini tempat kamu publish riset yang lebih panjang dan substansial.</p>
+    </div>
+
+    <div class="box box-example">
+      <span class="box-label">Strategi Konten yang Efektif</span>
+      <strong>Piramida konten:</strong> satu riset panjang di Mirror → pecah jadi 3–4 Twitter threads → setiap thread link ke riset full di Mirror. Kamu create sekali, distribusi ke banyak tempat. Orang yang mau detail klik ke Mirror, orang yang cuma scroll Twitter tetap dapat value.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- CHAPTER 5: JOB HUNT STRATEGY          -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="job" class="chapter fade-up">
+    <div class="chapter-label">
+      <span class="chapter-num">05</span>
+      <div class="chapter-line"></div>
+    </div>
+    <h2>Job Hunt Strategy</h2>
+    <p class="chapter-sub">Cara masuk industri dari Indonesia — lebih banyak jalan dari yang kamu kira</p>
+
+    <div class="prose">
+      <p>Kabar baiknya: DeFi adalah industri yang hampir sepenuhnya remote dan global. Kamu di Medan bisa bekerja untuk protokol yang berbasis di Singapura, Amerika, atau Europe — selama kamu bisa buktikan kemampuannya. Lokasi hampir tidak relevan.</p>
+    </div>
+
+    <div class="section-title">Platform Cari Kerja DeFi</div>
+
+    <div class="platform-grid">
+      <div class="platform-card">
+        <div class="platform-name">Crypto Jobs List</div>
+        <div class="platform-desc">cryptojobslist.com — paling lengkap untuk crypto & DeFi roles</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Web3 Career</div>
+        <div class="platform-desc">web3.career — remote-first, banyak analyst roles</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Remote3.co</div>
+        <div class="platform-desc">Khusus remote Web3, bagus untuk non-US applicants</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">Gitcoin</div>
+        <div class="platform-desc">Bounties dan grants untuk riset dan kontribusi</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">DeWork</div>
+        <div class="platform-desc">Platform gig untuk Web3 — bagus untuk mulai freelance</div>
+      </div>
+      <div class="platform-card">
+        <div class="platform-name">DAO Discord</div>
+        <div class="platform-desc">Banyak DAO besar punya channel #jobs atau #contributors</div>
+      </div>
+    </div>
+
+    <div class="section-title">Jalur Masuk yang Paling Realistis</div>
+
+    <ul class="step-list">
+      <li>
+        <div class="step-num">1</div>
+        <div>
+          <strong>DAO Contributor — Mulai dari Sini</strong><br>
+          <span style="color:var(--muted);font-size:13px">Banyak DAO besar seperti Aave Grants DAO, Uniswap Grants, atau MakerDAO punya program contributor yang bayar untuk riset. Mulai dengan mengajukan proposal kecil — analisis protokol tertentu atau sektor report. Kalau diterima dan hasilnya bagus, ini buka pintu ke kontribusi yang lebih besar dan bayaran yang lebih tinggi.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div>
+          <strong>Freelance Research — Fiverr dan Upwork</strong><br>
+          <span style="color:var(--muted);font-size:13px">Ada demand untuk DeFi research reports dari individual investor, small funds, dan project teams yang nggak punya analyst in-house. Buat gig yang jelas: "I will write a comprehensive DeFi protocol research report." Harga mulai $50–$200 per report, naik seiring track record.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div>
+          <strong>Crypto VC dan Research Firms</strong><br>
+          <span style="color:var(--muted);font-size:13px">Firma seperti Messari, The Block, Delphi Digital, atau crypto VC lokal di Asia Tenggara secara aktif cari research analyst. Apply dengan portofolio tulisan kamu — ini lebih penting dari CV formal. Kalau ada salah satu riset kamu yang di-cite atau di-share orang dari firma ini, itu sinyal yang kuat.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div>
+          <strong>Indonesia Local — Pintu, Tokocrypto, Indodax</strong><br>
+          <span style="color:var(--muted);font-size:13px">Exchange lokal Indonesia yang serius butuh analyst yang memahami DeFi dan bisa explain ke user lokal. Ini entry yang lebih accessible secara bahasa dan timezone, dan bisa jadi batu loncatan ke role yang lebih global.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div>
+          <strong>Cold Outreach yang Tepat Sasaran</strong><br>
+          <span style="color:var(--muted);font-size:13px">Kalau ada protokol atau firma yang kamu sangat admirasi, kirim email atau DM yang spesifik — "Saya sudah tulis riset tentang protokol kalian, ini link-nya, saya tertarik berkontribusi sebagai research analyst." Spesifisitas menunjukkan genuine interest dan membedakan kamu dari mass applicant.</span>
+        </div>
+      </li>
+    </ul>
+
+    <div class="box box-analogy">
+      <span class="box-label">Yang Recruiter DeFi Benar-Benar Cari</span>
+      Bukan gelar — tapi bukti. Tiga hal yang paling sering disebutkan recruiter DeFi: (1) tulisan yang bisa dibaca dan dipercaya, (2) kemampuan baca data on-chain dan interpretasi dengan tepat, (3) pemahaman mendalam minimal satu sektor atau protokol. Kalau kamu punya ketiganya dan bisa dibuktikan dengan link, kamu sudah lebih qualified dari majority applicant.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- CHAPTER 6: SKILL TAHAN AI             -->
+  <!-- ══════════════════════════════════════ -->
+  <div id="immune" class="chapter fade-up">
+    <div class="chapter-label">
+      <span class="chapter-num">06</span>
+      <div class="chapter-line"></div>
+    </div>
+    <h2>Skill yang Tidak Bisa Digantikan AI</h2>
+    <p class="chapter-sub">Fokus di sini supaya kamu tetap relevan saat AI makin canggih</p>
+
+    <div class="prose">
+      <p>Pertanyaan yang wajar: kalau AI bisa riset, nulis, analisis data, dan bahkan trading sendiri — apa yang membuat manusia tetap dibutuhkan? Jawabannya ada, dan ini yang harus kamu investasikan waktu untuk kembangkan.</p>
+    </div>
+
+    <div class="immune-grid">
+      <div class="immune-card">
+        <div class="immune-title">Judgment di Bawah Ketidakpastian</div>
+        <div class="immune-desc">AI bagus dengan data yang ada. Tapi keputusan di situasi ambigus — protokol baru tanpa track record, exploit yang baru terjadi, atau narasi yang masih berkembang — butuh judgment manusia yang tidak bisa direplikasi dengan output yang reliable.</div>
+      </div>
+      <div class="immune-card">
+        <div class="immune-title">Network & Akses Informasi</div>
+        <div class="immune-desc">Alpha terbaik di DeFi sering datang dari percakapan private — Discord tertutup, Telegram grup terbatas, atau ngobrol langsung dengan tim protokol. AI tidak bisa membangun hubungan ini. Kamu bisa.</div>
+      </div>
+      <div class="immune-card">
+        <div class="immune-title">Narrative Craft yang Genuine</div>
+        <div class="immune-desc">Tulisan yang benar-benar dibaca orang punya suara unik, opini yang berani, dan storytelling yang personal. AI bisa generate teks yang bagus secara teknikal, tapi voice yang distinctive dan perspektif yang genuinely original tetap datang dari manusia.</div>
+      </div>
+      <div class="immune-card">
+        <div class="immune-title">Framework Building Original</div>
+        <div class="immune-desc">Menciptakan cara baru untuk evaluasi protokol, scoring methodology yang belum pernah ada, atau thesis tentang sektor yang belum terbukti — ini kreativitas analitis yang AI bisa bantu tapi tidak bisa replace sepenuhnya.</div>
+      </div>
+      <div class="immune-card">
+        <div class="immune-title">Verifikasi dan Akuntabilitas</div>
+        <div class="immune-desc">AI bisa salah tanpa tahu dia salah. Analyst yang tanda tangan di bawah riset menanggung reputasi mereka. Akuntabilitas personal ini adalah layer trust yang tidak bisa didelegasi ke AI.</div>
+      </div>
+      <div class="immune-card">
+        <div class="immune-title">Orchestrate AI dengan Efektif</div>
+        <div class="immune-desc">Ironi terbesar: skill yang paling future-proof adalah kemampuan menggunakan AI dengan sangat baik. Orang yang tahu cara "direct the orchestra" — tahu kapan pakai AI, kapan tidak, dan bagaimana get the best out of it — tetap sangat in demand.</div>
+      </div>
+    </div>
+
+    <div class="box box-gold">
+      <span class="box-label">Kesimpulan Penting</span>
+      Jangan takut dengan AI — jadilah orang yang paling tau cara pakainya. Di 2026, ada dua tipe analyst: yang digantikan AI, dan yang menggunakan AI sebagai leverage untuk menghasilkan 10x lebih banyak nilai dalam waktu yang sama. Seluruh course ini dirancang untuk bikin kamu masuk kategori kedua.
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- FINAL MILESTONE -->
+  <div class="milestone-final fade-up">
+    <h3>Kamu Adalah Junior AI-Powered DeFi Analyst</h3>
+    <div class="subtitle">JIKA SEMUA INI SUDAH TERCAPAI</div>
+    <ul>
+      <li>10+ published research reports yang bisa diakses publik</li>
+      <li>3+ public Dune dashboards dengan query original</li>
+      <li>GitHub dengan Python agents yang berjalan di cloud</li>
+      <li>Personal AI analyst system yang automasi workflow riset</li>
+      <li>Twitter/X presence dengan engagement dari komunitas DeFi</li>
+      <li>Minimal satu DAO contribution atau freelance research berbayar</li>
+      <li>Bisa jelaskan methodology riset kamu dalam interview dengan jelas</li>
+    </ul>
+  </div>
+
+  <!-- RECAP -->
+  <div class="recap fade-up" style="margin-top:24px">
+    <h3>Rangkuman Fase 5 & Keseluruhan Course</h3>
+    <ul>
+      <li>Personal AI Analyst System menggabungkan semua tool jadi pipeline yang automasi 70% workflow</li>
+      <li>Advanced topics (MEV, RWA, Perp DEX, POL) dipelajari sesuai kebutuhan riset, bukan sekaligus</li>
+      <li>Portfolio yang kuat = riset yang published + data dashboards + code yang jalan + track record nyata</li>
+      <li>Personal brand di DeFi dibangun lewat konsistensi publish, bukan follower count</li>
+      <li>Jalur masuk paling realistis: DAO contributor → freelance → full-time role</li>
+      <li>Skill yang tidak tergantikan: judgment, network, narrative, framework original, dan kemampuan pakai AI dengan baik</li>
+      <li>Selamat — kalau kamu sampai sini dan menyelesaikan semua proyeknya, kamu bukan lagi pemula</li>
+    </ul>
+  </div>
+
+  <!-- COMPLETE BANNER -->
+  <div class="complete-banner fade-up" style="margin-top:24px">
+    <h3>Course Selesai 🎉</h3>
+    <p>Ini bukan akhir dari belajar — ini awal dari karir. DeFi bergerak cepat, dan yang terbaik selalu belajar. Tapi fondasi yang kamu bangun dari Fase 0 sampai Fase 5 ini cukup kuat untuk mulai berkontribusi dan menghasilkan nilai nyata. Sekarang tinggal eksekusi.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>Bagian dari <strong>AI-Powered DeFi Analyst Course</strong> — Ditulis oleh <strong>Chloe</strong> untuk Cerulean</p>
+  <p style="margin-top:6px;font-size:11px">Bukan financial advice. Semua contoh untuk ilustrasi. DYOR selalu.</p>
+</footer>
+
+<script>
+  const sections = ['system','advanced','portfolio','brand','job','immune'];
+  const btns = document.querySelectorAll('.toc-btn');
+
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top < 140) current = id;
+    });
+    btns.forEach((btn, i) => btn.classList.toggle('active', sections[i] === current));
+  });
+
+  function navTo(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const faders = document.querySelectorAll('.fade-up');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  faders.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
